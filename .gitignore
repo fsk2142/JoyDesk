@@ -1,0 +1,17 @@
+# .NET / WPF build artifacts
+bin/
+obj/
+*_wpftmp*
+*.user
+*.suo
+*.cache
+.vs/
+src/Installer/publish/
+src/Installer/payload.zip
+Releases/
+
+# Local preview renders, offline 3D source assets, and stray OS caches
+ui_preview_*.png
+3d_models/
+Microsoft/
+_audit_extracted.txt

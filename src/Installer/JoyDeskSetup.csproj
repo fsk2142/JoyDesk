@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>JoyDeskSetup</AssemblyName>
+    <RootNamespace>JoyDeskSetup</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\JoyDesk\Assets\JoyDesk.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="payload.zip" LogicalName="JoyDeskSetup.payload.zip" />
+    <Resource Include="..\JoyDesk\Assets\JoyDesk.ico" Link="Assets\JoyDesk.ico" />
+    <Resource Include="..\JoyDesk\Assets\JoyDeskIcon.png" Link="Assets\JoyDeskIcon.png" />
+    <Resource Include="..\JoyDesk\Assets\installer_hero.png" Link="Assets\installer_hero.png" />
+  </ItemGroup>
+</Project>
