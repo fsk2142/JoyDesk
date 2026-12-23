@@ -239,7 +239,8 @@ public partial class MainWindow
 
     private void SyncCaptureModeWithTakeover(bool showToast)
     {
-        bool shouldCapture = _isWindowActive && !_engine.IsSelfCheckMode && !_engine.IsTakeoverEnabled && (!IsOnSettingsPage || _activeInspectorTab == 0);
+        bool isForeground = IsVisible && WindowState != WindowState.Minimized && IsActive;
+        bool shouldCapture = isForeground && !_engine.IsSelfCheckMode && !_engine.IsTakeoverEnabled && (!IsOnSettingsPage || _activeInspectorTab == 0);
         SetConfigCaptureModeUi(shouldCapture, showToast: false);
         if (showToast)
         {
@@ -1496,6 +1497,14 @@ public partial class MainWindow
                     e.Handled = true;
                     return;
                 }
+                if (IsOnSettingsPage &&
+                    Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase &&
+                    !IsFocusInsideOpenComboBox(Keyboard.FocusedElement as DependencyObject))
+                {
+                    ReturnToMainStage();
+                    e.Handled = true;
+                    return;
+                }
             }
 
             bool anyOverlayOpen = ActionPickerOverlay.Visibility == Visibility.Visible
@@ -1504,8 +1513,7 @@ public partial class MainWindow
                 || MacroEditorOverlay.Visibility == Visibility.Visible
                 || ComboEditorOverlay.Visibility == Visibility.Visible;
 
-            if (_lastConnectedState &&
-                !anyOverlayOpen &&
+            if (!anyOverlayOpen &&
                 !_engine.Config.IsActivePresetBuiltIn &&
                 e.Key == Key.Z &&
                 Keyboard.Modifiers == ModifierKeys.Control &&
@@ -1573,6 +1581,18 @@ public partial class MainWindow
         CustomKeyBox.Text = combo;
         StopRecordingShortcut();
         ApplySelectedAction($"Key:{combo}", closeAfterApply: false);
+    }
+
+    private static bool IsFocusInsideOpenComboBox(DependencyObject? element)
+    {
+        DependencyObject? cur = element;
+        while (cur is not null)
+        {
+            if (cur is System.Windows.Controls.ComboBox cb && cb.IsDropDownOpen)
+                return true;
+            cur = VisualTreeHelper.GetParent(cur) ?? LogicalTreeHelper.GetParent(cur);
+        }
+        return false;
     }
 
     private static string? FormatWpfKeyName(Key key)

@@ -352,6 +352,7 @@ public partial class MainWindow
         MotionHelper.OverlayClose(SelfCheckOverlay, SelfCheckCardScale, SelfCheckCardSlide);
         _diagInlineDirty = true;
         RefreshDiagnosticsUi();
+        SyncVisibilityToEngine();
     }
 
     private void AbortSelfCheckOnDisconnect()
@@ -370,6 +371,7 @@ public partial class MainWindow
         MotionHelper.OverlayClose(SelfCheckOverlay, SelfCheckCardScale, SelfCheckCardSlide);
         _diagInlineDirty = true;
         RefreshDiagnosticsUi();
+        SyncVisibilityToEngine();
     }
 
     private void SkipSelfCheckStep_Click(object sender, RoutedEventArgs e)
@@ -712,6 +714,7 @@ public partial class MainWindow
     {
         _selfCheckActive = false;
         _engine.SetSelfCheckMode(false);
+        SyncVisibilityToEngine();
         SelfCheckStepBadge.Text = "一键分组自检 · 完成（已恢复接管）";
         MotionHelper.SmoothScaleX(SelfCheckProgressScale, 1.0);
         SelfCheckStepPanel.Visibility = Visibility.Collapsed;

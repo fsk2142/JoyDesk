@@ -8,7 +8,6 @@
     <Nullable>enable</Nullable>
     <AssemblyName>JoyDesk</AssemblyName>
     <RootNamespace>JoyDesk</RootNamespace>
-    <Version>1.0.0</Version>
     <ApplicationIcon>Assets\JoyDesk.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- WPF entry point relies on app.manifest PerMonitorV2; UseWindowsForms is only for NotifyIcon -->
@@ -25,8 +24,11 @@
     <Resource Include="Assets\Models\switch_pro.jmesh" />
     <Resource Include="Assets\Models\joycon_l.jmesh" />
     <Resource Include="Assets\Models\joycon_r.jmesh" />
+    <Resource Include="Assets\Models\tex_pro_standard.jpg" />
     <Resource Include="Assets\Models\tex_pro_splatoon3.jpg" />
     <Resource Include="Assets\Models\tex_pro_totk.jpg" />
+    <Resource Include="Assets\Models\tex_jc_splatoon3_l.jpg" />
+    <Resource Include="Assets\Models\tex_jc_splatoon3_r.jpg" />
     <Resource Include="Assets\Models\tex_jc_totk_l.jpg" />
     <Resource Include="Assets\Models\tex_jc_totk_r.jpg" />
   </ItemGroup>

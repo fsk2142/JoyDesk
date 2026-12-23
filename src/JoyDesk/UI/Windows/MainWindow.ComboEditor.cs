@@ -479,12 +479,13 @@ public partial class MainWindow
         RefreshComboEditorPreview();
     }
 
-    private void StopComboChordCapture()
+    private void StopComboChordCapture(bool syncVisibility = true)
     {
         if (!_isCapturingComboChord) return;
         _isCapturingComboChord = false;
         _comboCaptureSawMulti = false;
-        SyncCaptureModeWithTakeover(showToast: false);
+        if (syncVisibility)
+            SyncVisibilityToEngine();
         if (ComboCaptureBtn is not null)
         {
             ComboCaptureBtn.Content = "手柄直录组合";

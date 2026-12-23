@@ -77,7 +77,8 @@ public partial class MainWindow : Window
             {
                 Interlocked.Exchange(ref _uiUpdatePending, 0);
                 var latest = Volatile.Read(ref _pendingUiSnap);
-                if (latest is not null && IsVisible && WindowState != WindowState.Minimized)
+                if (latest is not null && IsVisible && WindowState != WindowState.Minimized &&
+                    (IsActive || _selfCheckActive || _isCapturingComboChord))
                     UpdateLiveUi(latest);
             });
         };
@@ -107,6 +108,8 @@ public partial class MainWindow : Window
         };
         IsVisibleChanged += (_, _) => SyncVisibilityToEngine();
         StateChanged += (_, _) => SyncVisibilityToEngine();
+        Activated += (_, _) => SyncVisibilityToEngine();
+        Deactivated += (_, _) => SyncVisibilityToEngine();
         SizeChanged += (_, e) => UpdateKeyGridColumns(e.NewSize.Width);
     }
 
@@ -222,8 +225,8 @@ public partial class MainWindow : Window
         MainStagePage.Visibility = Visibility.Visible;
         BackToStageTopBtn.Visibility = Visibility.Collapsed;
         if (ResetCameraBtn is not null) ResetCameraBtn.Visibility = Visibility.Visible;
-        bool active = IsVisible && WindowState != WindowState.Minimized;
-        Stage3D.SetAnimationsActive(active);
+        bool stageActive = IsVisible && WindowState != WindowState.Minimized && IsActive;
+        Stage3D.SetAnimationsActive(stageActive);
         SyncCaptureModeWithTakeover(showToast: false);
         RefreshConflictDetectionUi();
         MotionHelper.FadeIn(MainStagePage, 150);
@@ -283,22 +286,37 @@ public partial class MainWindow : Window
 
     private void SyncVisibilityToEngine()
     {
-        bool active = IsVisible && WindowState != WindowState.Minimized;
-        _isWindowActive = active;
-        _engine.SetUiVisible(active);
-        bool stageActive = active && !IsOnSettingsPage;
-        Stage3D.SetAnimationsActive(stageActive);
-        if (!active)
+        bool visible = IsVisible && WindowState != WindowState.Minimized;
+        bool foreground = visible && IsActive;
+        bool keepTelemetry = foreground || (visible && (_selfCheckActive || _isCapturingComboChord));
+
+        _isWindowActive = keepTelemetry;
+        _engine.SetUiVisible(keepTelemetry);
+        Stage3D.SetAnimationsActive(foreground && !IsOnSettingsPage);
+
+        if (!visible)
         {
+            StopComboChordCapture(syncVisibility: false);
             SetConfigCaptureModeUi(false, showToast: false);
             UpdateStatusHaloPulse(false);
             _toastTimer?.Stop();
+            if (ToastBanner is not null)
+                ToastBanner.Visibility = Visibility.Collapsed;
             FlushPendingSliderSave();
             App.TrimWorkingSet();
         }
+        else if (!foreground)
+        {
+            if (!_isCapturingComboChord && !_selfCheckActive)
+                SetConfigCaptureModeUi(false, showToast: false);
+            UpdateStatusHaloPulse(false);
+        }
         else
         {
-            SyncCaptureModeWithTakeover(showToast: false);
+            if (_isCapturingComboChord)
+                _engine.SetConfigCaptureMode(true);
+            else
+                SyncCaptureModeWithTakeover(showToast: false);
             if (_engine.LatestSnapshot is { } latest)
                 UpdateLiveUi(latest);
         }

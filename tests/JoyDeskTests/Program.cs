@@ -652,6 +652,31 @@ var staThread = new Thread(() =>
         Assert(skinCombo != null && skinCombo.Items.Count == ControllerSkinCatalog.Skins.Count + 1 && openExternalConfigBtn != null && comboSection != null && string.Equals(backBtn?.Content as string, "← 返回设备中心", StringComparison.Ordinal),
             "Corner SkinCombo, merged Mapping+Combo page, external config button in System Settings, and 设备中心 back button verified");
 
+        // Verify all declared skin pack:// texture URIs resolve cleanly inside the compiled WPF resource assembly
+        {
+            var uris = ControllerSkinCatalog.Skins
+                .SelectMany(s => new[] { s.ProShellTextureUri, s.JoyLeftTextureUri, s.JoyRightTextureUri })
+                .Where(u => !string.IsNullOrWhiteSpace(u))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            int loadedCount = 0;
+            foreach (var uri in uris)
+            {
+                var res = System.Windows.Application.GetResourceStream(new Uri(uri!, UriKind.Absolute));
+                if (res?.Stream != null && res.Stream.Length > 0)
+                {
+                    using (res.Stream)
+                    {
+                        var decoder = BitmapDecoder.Create(res.Stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                        if (decoder.Frames.Count == 1 && decoder.Frames[0].PixelWidth > 0 && decoder.Frames[0].PixelHeight > 0)
+                            loadedCount++;
+                    }
+                }
+            }
+            Assert(uris.Count > 0 && loadedCount == uris.Count,
+                $"All {uris.Count} declared skin pack:// texture URIs decode cleanly (loaded={loadedCount})");
+        }
+
         // Verify MappingConflictDetector: pristine built-in presets produce 0 false warnings,
         // disabled rules are ignored, and duplicate + 3/4-key emergency chords are caught.
         var cleanCfg = new AppConfig();

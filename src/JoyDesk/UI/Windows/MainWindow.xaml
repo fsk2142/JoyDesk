@@ -148,9 +148,9 @@
 
             <!-- Floating Bottom-Right Corner Controls: Mode Selector + Skin Switcher + Open Settings Center -->
             <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,22,20"
-                    Background="#EEFFFFFF" BorderBrush="#DCE6F2" BorderThickness="1" CornerRadius="20" Padding="12,5,6,5">
+                    Background="#F4FFFFFF" BorderBrush="#D8E2EE" BorderThickness="1" CornerRadius="16" Padding="12,5,6,5">
                 <Border.Effect>
-                    <DropShadowEffect Color="#0F172A" Opacity="0.08" BlurRadius="16" ShadowDepth="4" Direction="270"/>
+                    <DropShadowEffect Color="#0F172A" Opacity="0.09" BlurRadius="20" ShadowDepth="4" Direction="270"/>
                 </Border.Effect>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <StackPanel x:Name="TopRightModeSelector" Orientation="Horizontal" VerticalAlignment="Center">
@@ -162,21 +162,28 @@
                     </StackPanel>
                     <Rectangle Width="1" Height="16" Fill="#E2E8F0" Margin="9,0" VerticalAlignment="Center"/>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
-                        <Ellipse x:Name="SkinSwatchA" Width="10" Height="10" Fill="#252932" Stroke="#CBD5E1" StrokeThickness="0.8"/>
-                        <Ellipse x:Name="SkinSwatchB" Width="10" Height="10" Fill="#00B5F5" Stroke="#FFFFFF" StrokeThickness="1" Margin="-3,0,0,0"/>
+                        <Ellipse x:Name="SkinSwatchA" Width="10" Height="10" Fill="#2A2E38" Stroke="#CBD5E1" StrokeThickness="0.8"/>
+                        <Ellipse x:Name="SkinSwatchB" Width="10" Height="10" Fill="#0AB9E6" Stroke="#FFFFFF" StrokeThickness="1" Margin="-3,0,0,0"/>
                     </StackPanel>
                     <ComboBox x:Name="SkinCombo" Style="{StaticResource LightComboBoxStyle}" Width="188" Height="28"
                               SelectionChanged="SkinCombo_SelectionChanged" ToolTip="切换手柄外观配色（自动持久保存，重启不还原）"/>
                     <Rectangle Width="1" Height="16" Fill="#E2E8F0" Margin="9,0" VerticalAlignment="Center"/>
-                    <Button x:Name="OpenSettingsPageBtn" Content="⚙ 设置中心" Style="{StaticResource PrimaryButtonStyle}"
-                            Height="28" Padding="13,0" FontSize="11.5" Click="OpenSettingsPageBtn_Click"
-                            ToolTip="进入独立设置中心（按键映射、组合键、手感调试、硬件自检、系统设置）"/>
+                    <Button x:Name="OpenSettingsPageBtn" Style="{StaticResource PrimaryButtonStyle}"
+                            AutomationProperties.Name="设置中心"
+                            Height="28" Padding="12,0" FontSize="11.5" Click="OpenSettingsPageBtn_Click"
+                            ToolTip="进入独立设置中心（按键映射、组合键、手感调试、硬件自检、系统设置）">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Data="M6,2 L7.2,2 L7.6,3.4 C8,3.6 8.4,3.8 8.7,4.1 L10.1,3.7 L10.7,4.7 L9.7,5.7 C9.8,6.1 9.8,6.5 9.7,6.9 L10.7,7.9 L10.1,8.9 L8.7,8.5 C8.4,8.8 8,9 7.6,9.2 L7.2,10.6 L6,10.6 L5.6,9.2 C5.2,9 4.8,8.8 4.5,8.5 L3.1,8.9 L2.5,7.9 L3.5,6.9 C3.4,6.5 3.4,6.1 3.5,5.7 L2.5,4.7 L3.1,3.7 L4.5,4.1 C4.8,3.8 5.2,3.6 5.6,3.4 Z M6.6,4.6 A1.7,1.7 0 1 0 6.6,8 A1.7,1.7 0 1 0 6.6,4.6 Z"
+                                  Fill="#FFFFFF" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock Text="设置中心" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
         </Grid>
 
         <!-- PAGE 2: Dedicated Full-Page Settings Center -->
-        <Border x:Name="SettingsCenterPage" Grid.Row="1" Background="#FAFAFB" Visibility="Collapsed">
+        <Border x:Name="SettingsCenterPage" Grid.Row="1" Background="{StaticResource SurfacePageCanvas}" Visibility="Collapsed">
             <Border.RenderTransform>
                 <TranslateTransform x:Name="SettingsCenterSlide" Y="0"/>
             </Border.RenderTransform>
@@ -198,9 +205,9 @@
                                 <Button x:Name="TabDiagBtn" Content="硬件自检" Width="86" Margin="2,0,0,0" Click="TabDiagBtn_Click"/>
                                 <Button x:Name="TabSysSettingsBtn" Content="系统设置" Width="86" Margin="2,0,0,0" Click="TabSysSettingsBtn_Click"/>
                             </StackPanel>
-                            <!-- Smooth Gliding Active Tab Underline -->
-                            <Border x:Name="TabGlidingIndicator" Width="56" Height="2.5" CornerRadius="1.25"
-                                    Background="{StaticResource TextPrimary}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                            <!-- Smooth Gliding Active Tab Underline (Fluent 2 / Material 3 Accent Pill) -->
+                            <Border x:Name="TabGlidingIndicator" Width="56" Height="3" CornerRadius="1.5"
+                                    Background="{StaticResource AccentPrimary}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
                                     IsHitTestVisible="False">
                                 <Border.RenderTransform>
                                     <TranslateTransform x:Name="TabIndicatorSlide" X="15"/>
@@ -228,7 +235,7 @@
                 </Border>
 
                 <!-- Tab 0: Unified Single-Key Mapping + Combo Shortcuts + Conflict Detection -->
-                <Grid x:Name="MappingPanel" Grid.Row="1" Background="#FAFAFB">
+                <Grid x:Name="MappingPanel" Grid.Row="1" Background="{StaticResource SurfacePageCanvas}">
                     <Grid.RenderTransform><TranslateTransform x:Name="MappingPanelSlide" X="0"/></Grid.RenderTransform>
                     <ScrollViewer x:Name="MappingScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,14">
                         <StackPanel MaxWidth="1180">
@@ -729,18 +736,19 @@
                                         <Button x:Name="ClearLogsBtn" Content="清空" Style="{StaticResource GhostTextButtonStyle}" Height="26" FontSize="11.5" Padding="8,0" VerticalAlignment="Center" Click="ClearLogsBtn_Click"/>
                                     </StackPanel>
                                 </DockPanel>
-                                <TextBox x:Name="RuntimeLogBox" Grid.Row="1"
-                                         IsReadOnly="True"
-                                         VerticalScrollBarVisibility="Auto"
-                                         HorizontalScrollBarVisibility="Auto"
-                                         TextWrapping="NoWrap"
-                                         Background="#F8FAFC"
-                                         BorderBrush="#E2E8F0"
-                                         BorderThickness="1"
-                                         Padding="12,10"
-                                         FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
-                                         FontSize="11.5"
-                                         Foreground="#334155"/>
+                                <Border Grid.Row="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="2">
+                                    <TextBox x:Name="RuntimeLogBox"
+                                             IsReadOnly="True"
+                                             VerticalScrollBarVisibility="Auto"
+                                             HorizontalScrollBarVisibility="Auto"
+                                             TextWrapping="NoWrap"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Padding="10,8"
+                                             FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI"
+                                             FontSize="11.5"
+                                             Foreground="#334155"/>
+                                </Border>
                             </Grid>
                         </Border>
                     </Grid>
@@ -821,7 +829,7 @@
                         <!-- Dedicated Stick Role Mapping Panel (Visible When LeftStick or RightStick Is Selected) -->
                         <StackPanel x:Name="StickEditPanel" Visibility="Collapsed">
                             <TextBlock Text="选择该摇杆推动时执行的功能" FontSize="11.5" FontWeight="Medium" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
-                            <Border Background="#FAFAFB" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1"
+                            <Border Background="{StaticResource SurfacePageCanvas}" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1"
                                     CornerRadius="8" Padding="8,8">
                                 <WrapPanel x:Name="StickActionTilesWrapPanel" Orientation="Horizontal"/>
                             </Border>
@@ -864,7 +872,7 @@
                             </DockPanel>
 
                             <!-- Ultra-Compact 3-Column Action Tile Deck (With Actual Operation Hint) -->
-                            <Border Grid.Row="3" Background="#FAFAFB" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1"
+                            <Border Grid.Row="3" Background="{StaticResource SurfacePageCanvas}" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1"
                                     CornerRadius="8" Padding="5,5,2,2">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <WrapPanel x:Name="ActionTilesWrapPanel" Orientation="Horizontal"/>
@@ -975,7 +983,7 @@
                     <StackPanel x:Name="SelfCheckReportPanel" Visibility="Collapsed">
                         <TextBlock x:Name="SelfCheckReportHeader" Text="硬件全键自检全部通过" FontSize="16" FontWeight="SemiBold" Foreground="#16A34A"/>
                         <TextBlock x:Name="SelfCheckReportMeta" Text="" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,4,0,12"/>
-                        <Border Background="#FAFAFB" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,14">
+                        <Border Background="{StaticResource SurfacePageCanvas}" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,14">
                             <StackPanel x:Name="SelfCheckReportItems"/>
                         </Border>
                         <DockPanel LastChildFill="False">
@@ -1081,7 +1089,7 @@
 
                     <!-- Step Sequence List -->
                     <TextBlock Text="执行步骤序列" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,5"/>
-                    <Border Background="#FAFAFB" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1" CornerRadius="8" Padding="8,8" Height="168" Margin="0,0,0,10">
+                    <Border Background="{StaticResource SurfacePageCanvas}" BorderBrush="{StaticResource BorderHairline}" BorderThickness="1" CornerRadius="8" Padding="8,8" Height="168" Margin="0,0,0,10">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel x:Name="MacroStepsList"/>
                         </ScrollViewer>

@@ -307,6 +307,11 @@ public sealed class Controller3DStage : Grid
 
     public void PlayEntranceAnimation()
     {
+        if (!SystemParameters.ClientAreaAnimation)
+        {
+            SnapToHeroPose();
+            return;
+        }
         _entrancePlaying = true;
         _entranceElapsed = 0;
         _entranceScale.ScaleX = 0.05;
@@ -859,14 +864,28 @@ public sealed class Controller3DStage : Grid
             byte[] pixels = new byte[h * stride];
             formatted.CopyPixels(pixels, stride, 0);
 
-            var rng = new Random(cacheKey.GetHashCode(StringComparison.Ordinal));
+            uint state = 2166136261u;
+            foreach (char ch in cacheKey)
+            {
+                state ^= ch;
+                state *= 16777619u;
+            }
+            if (state == 0) state = 0x9E3779B9u;
+            int amp = Math.Max(1, (int)Math.Round(grainStrength));
+            int span = amp * 2 + 1;
             for (int i = 0; i < pixels.Length; i += 4)
             {
                 if (pixels[i + 3] == 0) continue;
-                int d = (int)Math.Round((rng.NextDouble() * 2.0 - 1.0) * grainStrength);
-                pixels[i + 0] = (byte)Math.Clamp(pixels[i + 0] + d, 0, 255);
-                pixels[i + 1] = (byte)Math.Clamp(pixels[i + 1] + d, 0, 255);
-                pixels[i + 2] = (byte)Math.Clamp(pixels[i + 2] + d, 0, 255);
+                state ^= state << 13;
+                state ^= state >> 17;
+                state ^= state << 5;
+                int d = (int)(state % (uint)span) - amp;
+                int b = pixels[i + 0] + d;
+                int g = pixels[i + 1] + d;
+                int r = pixels[i + 2] + d;
+                pixels[i + 0] = (byte)(b < 0 ? 0 : (b > 255 ? 255 : b));
+                pixels[i + 1] = (byte)(g < 0 ? 0 : (g > 255 ? 255 : g));
+                pixels[i + 2] = (byte)(r < 0 ? 0 : (r > 255 ? 255 : r));
             }
 
             var wb = new WriteableBitmap(w, h, 96, 96, PixelFormats.Bgra32, null);
@@ -1039,7 +1058,7 @@ public sealed class Controller3DStage : Grid
         {
             if (r.Contains("shell_bottom") && skin.JoyBackWhite)
             {
-                var whiteBack = CreateMatteGrainBrush(Color.FromRgb(0xEC, 0xEF, 0xF4), grainStrength: 6.0, tileScale: 0.15, seed: 502);
+                var whiteBack = CreateMatteGrainBrush(Color.FromRgb(0xF3, 0xF2, 0xEE), grainStrength: 5.0, tileScale: 0.15, seed: 502);
                 return (new DiffuseMaterial(whiteBack),
                         new SpecularMaterial(new SolidColorBrush(Color.FromArgb(24, 255, 255, 255)), 18));
             }
@@ -1050,8 +1069,10 @@ public sealed class Controller3DStage : Grid
             {
                 var matteBmp = ApplySubtleMatteGrain(bmp, $"jc|{texUri}", grainStrength: 5.0);
                 var ib = new ImageBrush(matteBmp) { Stretch = Stretch.Fill };
+                bool isTotk = string.Equals(skin.Id, ControllerSkinCatalog.TotkSkinId, StringComparison.OrdinalIgnoreCase);
+                var specColor = isTotk ? Color.FromArgb(72, 255, 244, 210) : Color.FromArgb(74, 255, 255, 255);
                 return (new DiffuseMaterial(ib),
-                        new SpecularMaterial(new SolidColorBrush(Color.FromArgb(72, 255, 244, 210)), 40));
+                        new SpecularMaterial(new SolidColorBrush(specColor), isTotk ? 40 : 48));
             }
 
             string topHex = isLeftJoyCon ? skin.JoyLeftTopHex : skin.JoyRightTopHex;
@@ -1177,6 +1198,11 @@ public sealed class Controller3DStage : Grid
                     RefreshIndicatorLeds();
                 }
             }
+            if (!SystemParameters.ClientAreaAnimation)
+            {
+                _hoverOffset.OffsetY = 0;
+                return;
+            }
             if (now - _lastIdleHoverMs < 66) return;
             double idleDt = Math.Clamp((now - _lastIdleHoverMs) / 1000.0, 0.01, 0.2);
             _lastIdleHoverMs = now;
@@ -1193,25 +1219,41 @@ public sealed class Controller3DStage : Grid
         // 1. Hero spin-in + scale-up entrance animation
         if (_entrancePlaying)
         {
-            _entranceElapsed += dt;
-            double t = Math.Clamp(_entranceElapsed / EntranceDurationSec, 0.0, 1.0);
-            double ease = 1.0 - Math.Pow(1.0 - t, 3.0);
-            double sc = 0.05 + 0.95 * ease;
-            _entranceScale.ScaleX = sc;
-            _entranceScale.ScaleY = sc;
-            _entranceScale.ScaleZ = sc;
-            _entranceSpinY.Angle = -240.0 * (1.0 - ease);
-            if (t >= 1.0)
+            if (!SystemParameters.ClientAreaAnimation)
             {
                 _entrancePlaying = false;
                 _entranceScale.ScaleX = _entranceScale.ScaleY = _entranceScale.ScaleZ = 1.0;
                 _entranceSpinY.Angle = 0;
             }
+            else
+            {
+                _entranceElapsed += dt;
+                double t = Math.Clamp(_entranceElapsed / EntranceDurationSec, 0.0, 1.0);
+                double ease = 1.0 - Math.Pow(1.0 - t, 3.0);
+                double sc = 0.05 + 0.95 * ease;
+                _entranceScale.ScaleX = sc;
+                _entranceScale.ScaleY = sc;
+                _entranceScale.ScaleZ = sc;
+                _entranceSpinY.Angle = -240.0 * (1.0 - ease);
+                if (t >= 1.0)
+                {
+                    _entrancePlaying = false;
+                    _entranceScale.ScaleX = _entranceScale.ScaleY = _entranceScale.ScaleZ = 1.0;
+                    _entranceSpinY.Angle = 0;
+                }
+            }
         }
 
         // 2. Gentle floating levitation & live Bluetooth LED scan animation
-        _hoverPhase += dt * 1.9;
-        _hoverOffset.OffsetY = Math.Sin(_hoverPhase) * 0.026;
+        if (SystemParameters.ClientAreaAnimation)
+        {
+            _hoverPhase += dt * 1.9;
+            _hoverOffset.OffsetY = Math.Sin(_hoverPhase) * 0.026;
+        }
+        else
+        {
+            _hoverOffset.OffsetY = 0;
+        }
         if (!_ledConnected)
         {
             int scanPhase = (int)((now / 260) % 4);
@@ -1478,6 +1520,6 @@ public sealed class Controller3DStage : Grid
     private void OnMouseWheel(object sender, MouseWheelEventArgs e)
     {
         _isHeroFramed = false;
-        _targetDist = Math.Clamp(_targetDist - (e.Delta > 0 ? 0.28 : -0.28), 2.1, 8.8);
+        _targetDist = Math.Clamp(_targetDist - (e.Delta / 120.0) * 0.28, 2.1, 8.8);
     }
 }
