@@ -27,7 +27,7 @@ void Check(bool cond, string name)
 }
 
 Console.WriteLine("============================================================");
-Console.WriteLine("  JoyDesk 1.0.0 安装前最终预检（低功耗后台优化 + 蓝黄图标规范 + 三模式与组合键）");
+Console.WriteLine("  JoyDesk 1.1.0 安装前最终预检（低功耗后台优化 + 蓝黄图标规范 + 三模式与组合键）");
 Console.WriteLine("============================================================");
 
 // 1. HID Packet Fuzzing, Joy-Con PID & Battery Decoding

@@ -25,7 +25,7 @@ string payloadZip = Path.Combine(installerDir, "payload.zip");
 string publishDir = Path.Combine(installerDir, "publish");
 string releasesDir = Path.Combine(projectRoot, "Releases");
 string archiveDir = Path.Combine(releasesDir, "archive");
-string outExe = Path.Combine(releasesDir, "JoyDesk-Setup-1.0.0.exe");
+string outExe = Path.Combine(releasesDir, "JoyDesk-Setup-1.1.0.exe");
 
 Directory.CreateDirectory(releasesDir);
 Directory.CreateDirectory(archiveDir);
@@ -41,7 +41,7 @@ foreach (string existing in Directory.GetFiles(releasesDir, "JoyDesk-Setup-*.exe
     }
 }
 
-Console.WriteLine("=== Step 1: Pack JoyDesk 1.0.0 Release payload.zip ===");
+Console.WriteLine("=== Step 1: Pack JoyDesk 1.1.0 Release payload.zip ===");
 if (File.Exists(payloadZip)) File.Delete(payloadZip);
 
 string[] appFiles =

@@ -12,7 +12,7 @@ namespace JoyDeskSetup;
 /// </summary>
 internal static class InstallerCore
 {
-    public const string AppVersion = "1.0.0";
+    public const string AppVersion = "1.1.0";
     private const string UninstallRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\JoyDesk";
     private const string RunRegSubKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string GracefulExitEventName = @"Local\JoyDesk_Exit_Event";

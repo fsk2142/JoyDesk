@@ -1,4 +1,4 @@
-# JoyDesk — Architecture & Design System (v1.0.0)
+# JoyDesk — Architecture & Design System (v1.1.0)
 
 ## 1. Visual Design System
 - **Style**: Apple HIG / macOS-inspired Crisp White & Emerald Green Native Windows 11 Peripheral Studio (Light mode, PerMonitorV2 DPI aware, Win11 pure-white DWM chrome).

@@ -33,7 +33,7 @@
   - 自动检测全屏游戏进程并释放手柄控制权，退出后自动恢复桌面接管。
   - 内置 8 阶段分组硬件自检向导（自检期间完全隔离系统输入，支持视觉 + HD 震动双向反馈），配合系统托盘与 OSD 悬浮提示。
 - **单文件 WPF 安装向导**
-  - 提供独立单文件安装/卸载程序 `JoyDesk-Setup-1.0.0.exe`（仅 ~5 MB），支持静默安装/卸载与 Windows 已安装应用集成。
+  - 提供独立单文件安装/卸载程序 `JoyDesk-Setup-1.1.0.exe`（仅 ~5 MB），支持静默安装/卸载与 Windows 已安装应用集成。
 
 ### 运行环境
 
@@ -42,7 +42,7 @@
 
 ### 下载安装
 
-前往 [GitHub Releases](https://github.com/fsk2142/JoyDesk/releases) 下载最新 `JoyDesk-Setup-1.0.0.exe` 双击安装即可。
+前往 [GitHub Releases](https://github.com/fsk2142/JoyDesk/releases) 下载最新 `JoyDesk-Setup-1.1.0.exe` 双击安装即可。
 
 ### 本地编译、测试与打包
 
@@ -53,7 +53,7 @@ dotnet build src/JoyDesk/JoyDesk.csproj -c Release
 # 运行单元测试与离屏 WPF 界面回归测试
 dotnet run --project tests/JoyDeskTests/JoyDeskTests.csproj
 
-# 打包 payload.zip 与单文件安装器 Releases/JoyDesk-Setup-1.0.0.exe
+# 打包 payload.zip 与单文件安装器 Releases/JoyDesk-Setup-1.1.0.exe
 dotnet run --project tests/Packager/Packager.csproj
 
 # 运行安装前最终预检（含 SHA-256 产物一致性与安装器渲染验证）
@@ -89,7 +89,7 @@ dotnet run --project tests/PreFlight/PreFlight.csproj
 
 ### Installation
 
-Download `JoyDesk-Setup-1.0.0.exe` from [GitHub Releases](https://github.com/fsk2142/JoyDesk/releases) and run the setup wizard.
+Download `JoyDesk-Setup-1.1.0.exe` from [GitHub Releases](https://github.com/fsk2142/JoyDesk/releases) and run the setup wizard.
 
 ### Build, Test & Package
 
@@ -100,7 +100,7 @@ dotnet build src/JoyDesk/JoyDesk.csproj -c Release
 # Run unit tests & headless WPF UI verification
 dotnet run --project tests/JoyDeskTests/JoyDeskTests.csproj
 
-# Package payload.zip and single-file Releases/JoyDesk-Setup-1.0.0.exe
+# Package payload.zip and single-file Releases/JoyDesk-Setup-1.1.0.exe
 dotnet run --project tests/Packager/Packager.csproj
 
 # Run pre-flight verification suite (including SHA-256 artifact checks)

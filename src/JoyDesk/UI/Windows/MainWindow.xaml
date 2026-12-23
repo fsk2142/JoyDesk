@@ -708,7 +708,7 @@
                                         </Grid>
                                         <Rectangle Height="1" Fill="{StaticResource BorderHairline}" Margin="0,2,0,8"/>
                                         <DockPanel Height="28" LastChildFill="False">
-                                            <TextBlock Text="JoyDesk v1.0.0" FontSize="11" Foreground="{StaticResource TextMuted}" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                            <TextBlock Text="JoyDesk v1.1.0" FontSize="11" Foreground="{StaticResource TextMuted}" DockPanel.Dock="Left" VerticalAlignment="Center"/>
                                             <Button Content="退出程序" Style="{StaticResource GhostTextButtonStyle}" Foreground="#B91C1C" Height="28" Padding="9,0" FontSize="12" DockPanel.Dock="Right" VerticalAlignment="Center" Click="ExitAppFromSettings_Click"/>
                                         </DockPanel>
                                     </StackPanel>
